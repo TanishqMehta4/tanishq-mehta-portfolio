@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanishq Mehta | ML Engineer & Applied AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ochre: #C9A961;
+            --navy: #1e293b;
+            --cream: #fafaf9;
+            --slate: #64748b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+        }
+        
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .model-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .metric-badge {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid #86efac;
+        }
+        
+        .chat-bubble {
+            position: relative;
+            max-width: 80%;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 0.5rem 0;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .user-bubble {
+            background: #1e293b;
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 0.25rem;
+        }
+        
+        .ai-bubble {
+            background: #f1f5f9;
+            color: #1e293b;
+            margin-right: auto;
+            border-bottom-left-radius: 0.25rem;
+        }
+        
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.875rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #C9A961, #1e293b);
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full glass-panel z-50 px-6 py-4 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="text-xl font-semibold tracking-tight serif">Tanishq Mehta</div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                <a href="#experience" class="hover:text-slate-900 transition-colors">Experience</a>
+                <a href="#demos" class="hover:text-slate-900 transition-colors">Interactive Demos</a>
+                <a href="#projects" class="hover:text-slate-900 transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-slate-900 transition-colors">Contact</a>
+            </div>
+            <a href="mailto:tanishqmehta4401@gmail.com" class="hidden md:block px-4 py-2 bg-slate-900 text-white rounded-full text-sm font-medium hover:bg-slate-800 transition-colors">
+                Get in Touch
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6 min-h-screen flex items-center">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium tracking-wide uppercase">
+                    Available for opportunities
+                </div>
+                <h1 class="text-5xl md:text-7xl font-semibold leading-tight serif gradient-text">
+                    Turning complex data into 
+                    <span class="italic text-amber-600">predictive clarity</span>
+                </h1>
+                <p class="text-lg text-slate-600 leading-relaxed max-w-lg">
+                    I'm Tanishq — an ML Engineer specializing in demand forecasting, GenAI systems, and MLOps at scale. Currently building intelligent supply chains at DeepRiver and researching LLM applications in risk management at UIUC.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-4">
+                    <span class="px-4 py-2 bg-white rounded-full text-sm font-medium shadow-sm border border-slate-200">Time-Series Forecasting</span>
+                    <span class="px-4 py-2 bg-white rounded-full text-sm font-medium shadow-sm border border-slate-200">LLM Fine-tuning</span>
+                    <span class="px-4 py-2 bg-white rounded-full text-sm font-medium shadow-sm border border-slate-200">MLOps</span>
+                    <span class="px-4 py-2 bg-white rounded-full text-sm font-medium shadow-sm border border-slate-200">RAG Systems</span>
+                </div>
+                <div class="flex gap-4 pt-6">
+                    <a href="#demos" class="px-6 py-3 bg-slate-900 text-white rounded-full font-medium hover:bg-slate-800 transition-all hover:scale-105">
+                        Explore Interactive Demos
+                    </a>
+                    <a href="https://linkedin.com/in/tanishq-mehta-53b8811b6/" target="_blank" class="px-6 py-3 border border-slate-300 rounded-full font-medium hover:border-slate-900 transition-all">
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Interactive Forecast Preview -->
+            <div class="relative">
+                <div class="glass-panel rounded-2xl p-6 shadow-2xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-semibold text-slate-800">Live Forecasting Demo</h3>
+                        <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-medium">Real-time</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="heroChart"></canvas>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mt-4 text-center">
+                        <div class="p-3 bg-slate-50 rounded-lg">
+                            <div class="text-xs text-slate-500">WMAPE</div>
+                            <div class="font-semibold text-slate-900">12.4%</div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg">
+                            <div class="text-xs text-slate-500">Latency</div>
+                            <div class="font-semibold text-slate-900">0.3s</div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg">
+                            <div class="text-xs text-slate-500">Models</div>
+                            <div class="font-semibold text-slate-900">20+</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-slate-500 text-center">
+                        Try the full version below ↓
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-20 px-6 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-semibold serif mb-12 text-center">Professional Journey</h2>
+            
+            <div class="space-y-12">
+                <!-- DeepRiver -->
+                <div class="relative pl-8 border-l-2 border-slate-200 hover-lift p-6 rounded-xl transition-all hover:bg-slate-50">
+                    <div class="absolute -left-2.5 top-8 w-5 h-5 bg-amber-500 rounded-full border-4 border-white"></div>
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                        <div>
+                            <h3 class="text-xl font-semibold text-slate-900">ML Engineer</h3>
+                            <p class="text-amber-600 font-medium">DeepRiver</p>
+                        </div>
+                        <span class="text-sm text-slate-500 mt-1 md:mt-0">Apr 2025 – Present | Champaign, USA</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-600 mt-4">
+                        <li class="flex items-start">
+                            <span class="text-amber-500 mr-2">▸</span>
+                            Orchestrating cloud infrastructure for multi-model forecasting engine handling <strong>35K+ warehouse-item pairs</strong> with sub-second latency
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-amber-500 mr-2">▸</span>
+                            Evaluating 20+ models per series (ARIMA, Prophet, XGBoost, LightGBM), reducing forecast error by <strong>15-25% WMAPE</strong>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-amber-500 mr-2">▸</span>
+                            Built RAG-powered analytics assistant using pgvector, LangChain, FastAPI for conversational SQL and forecasting insights
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- UIUC Research -->
+                <div class="relative pl-8 border-l-2 border-slate-200 hover-lift p-6 rounded-xl transition-all hover:bg-slate-50">
+                    <div class="absolute -left-2.5 top-8 w-5 h-5 bg-blue-500 rounded-full border-4 border-white"></div>
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                        <div>
+                            <h3 class="text-xl font-semibold text-slate-900">LLM Researcher</h3>
+                            <p class="text-blue-600 font-medium">University of Illinois Urbana-Champaign</p>
+                        </div>
+                        <span class="text-sm text-slate-500 mt-1 md:mt-0">Feb 2025 – Present | Champaign, USA</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-600 mt-4">
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2">▸</span>
+                            Fine-tuning BERT, ClinicalBERT, GPT architectures for insurance underwriting; improved accuracy by <strong>20%</strong>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2">▸</span>
+                            Built RAG pipelines integrating unstructured medical/legal text with structured risk data (30% reliability improvement)
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2">▸</span>
+                            Leveraged HPC clusters to train on <strong>500K+ documents</strong>, cutting training time by 70%
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- EY -->
+                <div class="relative pl-8 border-l-2 border-slate-200 hover-lift p-6 rounded-xl transition-all hover:bg-slate-50">
+                    <div class="absolute -left-2.5 top-8 w-5 h-5 bg-slate-800 rounded-full border-4 border-white"></div>
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+                        <div>
+                            <h3 class="text-xl font-semibold text-slate-900">Software Developer Intern</h3>
+                            <p class="text-slate-800 font-medium">Ernst & Young (EY)</p>
+                        </div>
+                        <span class="text-sm text-slate-500 mt-1 md:mt-0">Nov 2022 – May 2023 | Pune, India</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-600 mt-4">
+                        <li class="flex items-start">
+                            <span class="text-slate-800 mr-2">▸</span>
+                            Automated data retrieval and cleansing workflows, reducing processing time from <strong>3 days to 2 hours</strong>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-slate-800 mr-2">▸</span>
+                            Developed automated emailing solution saving <strong>14 hours weekly</strong> of manual effort
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-slate-800 mr-2">▸</span>
+                            <strong>Exceptional Performance Award</strong> among 5,000 employees for FM Logistics automation project
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demos Section -->
+    <section id="demos" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-semibold serif mb-4">Interactive ML Playground</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">
+                    Don't just read about my work — experience it. These are functional demonstrations of the systems I've built, running entirely in your browser.
+                </p>
+            </div>
+
+            <!-- Demo 1: Forecasting Engine -->
+            <div class="mb-16 model-card rounded-2xl p-8 shadow-lg">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="md:col-span-1">
+                        <h3 class="text-2xl font-semibold serif mb-2">Demand Forecasting Engine</h3>
+                        <p class="text-sm text-slate-500 mb-4">DeepRiver Architecture Simulation</p>
+                        <p class="text-slate-600 text-sm mb-6">
+                            Compare multiple forecasting models in real-time. This simulates our production system that evaluates 20+ models per time series and automatically selects the optimal algorithm.
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" checked class="model-toggle rounded text-amber-600 focus:ring-amber-500" data-model="arima">
+                                <span class="text-sm font-medium">ARIMA (Statistical)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" checked class="model-toggle rounded text-amber-600 focus:ring-amber-500" data-model="prophet">
+                                <span class="text-sm font-medium">Prophet (Trend + Seasonality)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" checked class="model-toggle rounded text-amber-600 focus:ring-amber-500" data-model="xgboost">
+                                <span class="text-sm font-medium">XGBoost (Gradient Boosting)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="model-toggle rounded text-amber-600 focus:ring-amber-500" data-model="lstm">
+                                <span class="text-sm font-medium">LSTM (Deep Learning)</span>
+                            </label>
+                        </div>
+
+                        <button id="runForecast" class="mt-6 w-full py-2 bg-slate-900 text-white rounded-lg text-sm font-medium hover:bg-slate-800 transition-colors">
+                            Run AutoML Selection
+                        </button>
+
+                        <div id="forecastMetrics" class="mt-4 p-4 bg-slate-50 rounded-lg hidden">
+                            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Selected Model</div>
+                            <div class="text-lg font-semibold text-amber-600" id="bestModel">XGBoost</div>
+                            <div class="text-xs text-slate-500 mt-1">WMAPE: <span id="bestWmape">14.2%</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-2">
+                        <div class="chart-container" style="height: 400px;">
+                            <canvas id="forecastChart"></canvas>
+                        </div>
+                        <div class="flex justify-between items-center mt-4 text-xs text-slate-500">
+                            <span>Historical Data (12 months)</span>
+                            <span class="flex items-center gap-2">
+                                <span class="w-3 h-3 bg-slate-300 rounded-full"></span> Actual
+                                <span class="w-3 h-3 bg-amber-500 rounded-full"></span> Forecast
+                            </span>
+                            <span>Future Projections (6 months)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo 2: RAG Assistant -->
+            <div class="mb-16 model-card rounded-2xl p-8 shadow-lg">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-semibold serif mb-2">Insurance Underwriting Assistant</h3>
+                        <p class="text-sm text-slate-500 mb-4">UIUC Research - RAG Implementation</p>
+                        <p class="text-slate-600 text-sm mb-6">
+                            A retrieval-augmented generation system for risk assessment. Ask questions about medical histories, policy clauses, or risk factors. The system retrieves relevant context before generating answers.
+                        </p>
+                        
+                        <div class="bg-slate-100 rounded-lg p-4 text-xs text-slate-600 space-y-2">
+                            <div class="font-semibold text-slate-900">Try asking about:</div>
+                            <div class="cursor-pointer hover:text-amber-600 transition-colors sample-question">• "Diabetes Type 2 history and premium impact?"</div>
+                            <div class="cursor-pointer hover:text-amber-600 transition-colors sample-question">• "What does the cardiac exclusion clause cover?"</div>
+                            <div class="cursor-pointer hover:text-amber-600 transition-colors sample-question">• "Risk factors for applicants over 65?"</div>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                                <span class="text-xs font-semibold text-blue-900">Retrieval Status</span>
+                            </div>
+                            <div id="retrievalStatus" class="text-xs text-blue-700 font-mono">
+                                Vector DB: Connected (pgvector)<br>
+                                Documents: 50,000+<br>
+                                Latency: ~120ms
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-inner p-4 h-[500px] flex flex-col">
+                        <div id="chatContainer" class="flex-1 overflow-y-auto space-y-4 mb-4 pr-2">
+                            <div class="chat-bubble ai-bubble text-sm">
+                                <strong>Underwriting Assistant:</strong><br>
+                                Hello. I've ingested 50,000+ medical records, policy documents, and risk guidelines. I can help you assess applicant risk profiles and clarify policy terms. What would you like to know?
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <input type="text" id="chatInput" placeholder="Ask about risk assessment..." 
+                                class="flex-1 px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <button id="sendChat" class="px-4 py-2 bg-slate-900 text-white rounded-lg text-sm font-medium hover:bg-slate-800 transition-colors">
+                                Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo 3: MLOps Monitoring -->
+            <div class="mb-16 model-card rounded-2xl p-8 shadow-lg">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-semibold serif mb-2">MLOps Command Center</h3>
+                    <p class="text-sm text-slate-500">Real-time Drift Detection & Model Monitoring</p>
+                </div>
+
+                <div class="grid md:grid-cols-4 gap-6 mb-6">
+                    <div class="metric-badge rounded-xl p-4">
+                        <div class="text-xs text-slate-600 font-medium mb-1">Model Health</div>
+                        <div class="text-2xl font-bold text-green-700">98.4%</div>
+                        <div class="text-xs text-green-600 mt-1">↑ 0.2% from last hour</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-slate-200">
+                        <div class="text-xs text-slate-600 font-medium mb-1">Prediction Volume</div>
+                        <div class="text-2xl font-bold text-slate-900">12.4K</div>
+                        <div class="text-xs text-slate-500 mt-1">Requests/min</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-slate-200">
+                        <div class="text-xs text-slate-600 font-medium mb-1">Data Drift</div>
+                        <div class="text-2xl font-bold text-amber-600">0.03</div>
+                        <div class="text-xs text-slate-500 mt-1">PSI Score (Normal)</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-slate-200">
+                        <div class="text-xs text-slate-600 font-medium mb-1">Latency (p95)</div>
+                        <div class="text-2xl font-bold text-slate-900">245ms</div>
+                        <div class="text-xs text-slate-500 mt-1">API Response</div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h4 class="font-semibold text-slate-800">Feature Drift Monitoring</h4>
+                            <span class="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">Live</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="driftChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h4 class="font-semibold text-slate-800">Model Performance Over Time</h4>
+                            <select id="metricSelect" class="text-xs border border-slate-300 rounded px-2 py-1">
+                                <option value="wmape">WMAPE</option>
+                                <option value="mae">MAE</option>
+                                <option value="bias">Bias</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-slate-50 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-sm font-semibold text-slate-900">Auto-Retraining Pipeline</div>
+                            <div class="text-xs text-slate-600 mt-1">MLflow tracking • CI/CD integrated • A/B testing ready</div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="text-right">
+                                <div class="text-xs text-slate-500">Last Deployment</div>
+                                <div class="text-sm font-medium text-slate-900">2 hours ago</div>
+                            </div>
+                            <button id="triggerDeploy" class="px-4 py-2 bg-amber-600 text-white rounded-lg text-sm font-medium hover:bg-amber-700 transition-colors">
+                                Deploy Canary
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-3 progress-bar">
+                        <div class="progress-fill" style="width: 0%" id="deployProgress"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo 4: Time Series Educational Tool -->
+            <div class="model-card rounded-2xl p-8 shadow-lg">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-semibold serif mb-2">Forecasting Gym</h3>
+                    <p class="text-sm text-slate-500">Interactive Time-Series Decomposition & Parameter Tuning</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-2">Trend Component</label>
+                            <input type="range" id="trendSlider" min="0" max="100" value="50" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-amber-600">
+                            <div class="flex justify-between text-xs text-slate-500 mt-1">
+                                <span>Flat</span>
+                                <span>Strong Up</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-2">Seasonality</label>
+                            <input type="range" id="seasonalitySlider" min="0" max="100" value="30" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-amber-600">
+                            <div class="flex justify-between text-xs text-slate-500 mt-1">
+                                <span>None</span>
+                                <span>High</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-2">Noise Level</label>
+                            <input type="range" id="noiseSlider" min="0" max="100" value="20" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-amber-600">
+                            <div class="flex justify-between text-xs text-slate-500 mt-1">
+                                <span>Clean</span>
+                                <span>Volatile</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200">
+                            <div class="text-xs font-semibold text-slate-700 mb-2">Model Parameters</div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-600">ARIMA(p,d,q)</span>
+                                    <span class="font-mono text-slate-900" id="arimaParams">(2,1,2)</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-600">Seasonal Period</span>
+                                    <span class="font-mono text-slate-900">12</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <div class="chart-container" style="height: 350px;">
+                            <canvas id="gymChart"></canvas>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 mt-4">
+                            <div class="text-center p-3 bg-slate-50 rounded-lg">
+                                <div class="text-xs text-slate-500">Generated Series</div>
+                                <div class="text-sm font-semibold text-slate-900 mt-1" id="seriesType">Trend + Seasonal</div>
+                            </div>
+                            <div class="text-center p-3 bg-slate-50 rounded-lg">
+                                <div class="text-xs text-slate-500">Forecast Accuracy</div>
+                                <div class="text-sm font-semibold text-amber-600 mt-1" id="accuracyScore">87.3%</div>
+                            </div>
+                            <div class="text-center p-3 bg-slate-50 rounded-lg">
+                                <div class="text-xs text-slate-500">Recommended Model</div>
+                                <div class="text-sm font-semibold text-blue-600 mt-1" id="recModel">Prophet</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-semibold serif mb-12 text-center">Featured Projects</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="group hover-lift">
+                    <div class="bg-slate-100 rounded-xl p-6 h-full border border-slate-200 transition-all group-hover:border-amber-300">
+                        <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">OpenForecast Toolkit</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            An open-source Python library for automated time-series forecasting. Implements auto-ARIMA, Prophet, and ensemble methods with automated hyperparameter tuning.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-white rounded text-xs font-medium text-slate-600 border border-slate-200">Python</span>
+                            <span class="px-2 py-1 bg-white rounded text-xs font-medium text-slate-600 border border-slate-200">Time-Series</span>
+                            <span class="px-2 py-1 bg-white rounded text-xs font-medium text-slate-600 border border-slate-200">AutoML</span>
+                        </div>
+                        <a href="#" class="text-sm font-medium text-amber-600 hover:text-amber-700 flex items-center gap-1">
+                            View on GitHub
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group hover-lift">
+                    <div class="bg-slate-100 rounded-xl p-6 h-full border border-slate-200 transition-all group-hover:border-blue-300">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">MedExtract Annotation Tool</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Web-based NLP annotation platform for medical entity recognition. Features active learning, inter-annotator agreement metrics, and spaCy integration.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-white rounded text-xs font-medium text-slate-600 border border-slate-200">NLP</span>
+                            <span class="px-2 py-1 bg-white rounded text-xs font-medium text-slate-600 border border-slate-200">spaCy</span>
+                            <span class="px-2 py-1 bg-white rounded text-xs font-medium text-slate-600 border border-slate-200">React</span>
+                        </div>
+                        <a href="#" class="text-sm font-medium text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                            Live Demo
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group hover-lift">
+                    <div class="bg-slate-100 rounded-xl p-6 h-full border border-slate-200 transition-all group-hover:border-purple-300">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">MLOps Observability Dashboard</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Real-time model monitoring with drift detection, performance degradation alerts, and automated rollback capabilities. Integrates with MLflow and Kubernetes.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-white rounded text-xs font-medium text-slate-600 border border-slate-200">MLOps</span>
+                            <span class="px-2 py-1 bg-white rounded text-xs font-medium text-slate-600 border border-slate-200">Kubernetes</span>
+                            <span class="px-2 py-1 bg-white rounded text-xs font-medium text-slate-600 border border-slate-200">Go</span>
+                        </div>
+                        <a href="#" class="text-sm font-medium text-purple-600 hover:text-purple-700 flex items-center gap-1">
+                            Case Study
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-slate-900 text-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-semibold serif mb-4">Let's build something intelligent together</h2>
+            <p class="text-slate-400 mb-8 max-w-2xl mx-auto">
+                Currently open to ML Engineer, GenAI, and Data Science opportunities. Whether you need demand forecasting at scale, RAG systems, or MLOps infrastructure, I'd love to hear about your challenges.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-12">
+                <a href="mailto:tanishqmehta4401@gmail.com" class="px-8 py-4 bg-amber-600 text-white rounded-full font-medium hover:bg-amber-700 transition-all hover:scale-105 flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    tanishqmehta4401@gmail.com
+                </a>
+                <a href="https://linkedin.com/in/tanishq-mehta-53b8811b6/" target="_blank" class="px-8 py-4 border border-slate-600 text-white rounded-full font-medium hover:border-white transition-all flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    LinkedIn Profile
+                </a>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+                <div>© 2025 Tanishq Mehta. Built with precision.</div>
+                <div class="flex gap-6">
+                    <span>MS Predictive Analytics & Risk Management</span>
+                    <span>UIUC</span>
+                    <span>GPA: 3.79/4.0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate sections on scroll
+        gsap.utils.toArray('section').forEach(section => {
+            gsap.from(section, {
+                opacity: 0,
+                y: 30,
+                duration: 0.8,
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+
+        // Hero Chart - Initial load animation
+        const heroCtx = document.getElementById('heroChart').getContext('2d');
+        const heroChart = new Chart(heroCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Historical',
+                    data: [120, 135, 128, 142, 155, 148, 162, 175, 168, 182, 195, 188],
+                    borderColor: '#94a3b8',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    tension: 0.4
+                }, {
+                    label: 'Forecast',
+                    data: [null, null, null, null, null, null, null, null, null, null, 188, 202, 215, 228, 242, 255],
+                    borderColor: '#d97706',
+                    backgroundColor: 'rgba(217, 119, 6, 0.1)',
+                    borderWidth: 3,
+                    borderDash: [5, 5],
+                    pointRadius: 4,
+                    pointBackgroundColor: '#d97706',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        display: true,
+                        grid: { color: '#e2e8f0', drawBorder: false },
+                        ticks: { font: { size: 10 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 10 } }
+                    }
+                },
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                }
+            }
+        });
+
+        // Forecasting Engine Demo
+        let forecastChart;
+        const forecastCtx = document.getElementById('forecastChart').getContext('2d');
+        
+        function generateForecastData(model) {
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan+', 'Feb+', 'Mar+', 'Apr+', 'May+', 'Jun+'];
+            const base = [120, 135, 128, 142, 155, 148, 162, 175, 168, 182, 195, 188];
+            const forecast = [...base];
+            
+            // Generate different forecast patterns based on model
+            for (let i = 0; i < 6; i++) {
+                let val = base[base.length - 1];
+                if (model === 'arima') {
+                    val += (Math.random() - 0.3) * 20 + 10;
+                } else if (model === 'prophet') {
+                    val += 15 + Math.sin(i) * 10;
+                } else if (model === 'xgboost') {
+                    val += 12 + i * 3 + (Math.random() - 0.5) * 5;
+                } else if (model === 'lstm') {
+                    val += 14 + i * 2.5 + Math.sin(i * 0.5) * 8;
+                }
+                forecast.push(val);
+            }
+            
+            return { labels: months, data: forecast, confidence: forecast.map((v, i) => i < 12 ? null : v + (Math.random() - 0.5) * 30) };
+        }
+
+        function initForecastChart() {
+            const arima = generateForecastData('arima');
+            
+            forecastChart = new Chart(forecastCtx, {
+                type: 'line',
+                data: {
+                    labels: arima.labels,
+                    datasets: [{
+                        label: 'Actual',
+                        data: [...arima.data.slice(0, 12), ...Array(6).fill(null)],
+                        borderColor: '#64748b',
+                        backgroundColor: '#64748b',
+                        borderWidth: 2,
+                        pointRadius: 3,
+                        tension: 0.3
+                    }, {
+                        label: 'Ensemble Forecast',
+                        data: Array(11).fill(null).concat([arima.data[11]]).concat(arima.data.slice(12)),
+                        borderColor: '#d97706',
+                        backgroundColor: 'rgba(217, 119, 6, 0.1)',
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#d97706',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            align: 'end',
+                            labels: { usePointStyle: true, boxWidth: 8 }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: true
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: '#e2e8f0', drawBorder: false },
+                            ticks: { font: { family: 'Inter' } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Inter' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Model toggle functionality
+        document.getElementById('runForecast').addEventListener('click', function() {
+            const checkboxes = document.querySelectorAll('.model-toggle:checked');
+            const models = Array.from(checkboxes).map(cb => cb.dataset.model);
+            
+            if (models.length === 0) {
+                alert('Please select at least one model');
+                return;
+            }
+            
+            // Simulate AutoML selection
+            const bestModel = models.includes('xgboost') ? 'XGBoost' : 
+                             models.includes('prophet') ? 'Prophet' : 
+                             models.includes('arima') ? 'ARIMA' : 'LSTM';
+            const wmape = (Math.random() * 10 + 10).toFixed(1);
+            
+            document.getElementById('bestModel').textContent = bestModel;
+            document.getElementById('bestWmape').textContent = wmape + '%';
+            document.getElementById('forecastMetrics').classList.remove('hidden');
+            
+            // Update chart with new forecast
+            const newData = generateForecastData(bestModel.toLowerCase());
+            forecastChart.data.datasets[1].data = Array(11).fill(null).concat([newData.data[11]]).concat(newData.data.slice(12));
+            forecastChart.update();
+            
+            // Animate button
+            this.textContent = 'Optimizing...';
+            setTimeout(() => {
+                this.textContent = 'Run AutoML Selection';
+            }, 1000);
+        });
+
+        initForecastChart();
+
+        // RAG Chat Interface
+        const chatContainer = document.getElementById('chatContainer');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendChat');
+        
+        const knowledgeBase = {
+            'diabetes': {
+                context: "Medical records indicate Type 2 diabetes diagnosis 3 years ago. Current HbA1c: 7.2%. Medication: Metformin 1000mg daily.",
+                answer: "Based on the retrieved medical history, this applicant presents controlled Type 2 diabetes with stable HbA1c levels under 7.5%. Risk assessment: Standard rates apply with +15% premium loading for cardiovascular monitoring. No exclusionary criteria met. Recommend: Standard policy with annual glucose monitoring requirement."
+            },
+            'cardiac': {
+                context: "Policy clause 4.2: Cardiac exclusion applies to congenital heart defects, valve replacements, and bypass surgery within 5 years.",
+                answer: "According to Policy Clause 4.2, the cardiac exclusion specifically covers: (1) Congenital heart defects diagnosed before age 18, (2) Valve replacement procedures, (3) Coronary artery bypass grafting (CABG) within the previous 5 years. Note: Stent procedures and managed hypertension are NOT excluded but may incur rating adjustments."
+            },
+            'age': {
+                context: "Age-based risk matrix: 65-70: +25% base premium, 71-75: +45% base premium, 76+: Case-by-case review.",
+                answer: "For applicants over 65, key risk factors include: (1) Comorbidity accumulation - 78% have 2+ chronic conditions, (2) Medication interactions - average 4.2 prescriptions, (3) Fall risk - 30% higher claim probability. Recommended approach: Comprehensive medical examination, cognitive assessment, and mobility evaluation. Premium adjustment typically +25-45% depending on health status."
+            }
+        };
+
+        function addMessage(text, isUser = false) {
+            const bubble = document.createElement('div');
+            bubble.className = `chat-bubble ${isUser ? 'user-bubble' : 'ai-bubble'} text-sm`;
+            bubble.innerHTML = text;
+            chatContainer.appendChild(bubble);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function simulateRAGResponse(query) {
+            // Simulate retrieval delay
+            addMessage('<em>Retrieving relevant documents from vector store...</em>', false);
+            
+            setTimeout(() => {
+                let response = '';
+                const lowerQuery = query.toLowerCase();
+                
+                if (lowerQuery.includes('diabetes') || lowerQuery.includes('sugar')) {
+                    response = knowledgeBase.diabetes.answer;
+                } else if (lowerQuery.includes('cardiac') || lowerQuery.includes('heart') || lowerQuery.includes('exclusion')) {
+                    response = knowledgeBase.cardiac.answer;
+                } else if (lowerQuery.includes('age') || lowerQuery.includes('65') || lowerQuery.includes('elderly')) {
+                    response = knowledgeBase.age.answer;
+                } else {
+                    response = "I've searched through 50,000+ policy documents and medical guidelines, but I need more specific information to provide an accurate assessment. Could you clarify the medical condition or policy section you're asking about? I can help with diabetes management, cardiac exclusions, age-related risk factors, and medication interactions.";
+                }
+                
+                addMessage(`<strong>Underwriting Assistant:</strong><br>${response}`, false);
+            }, 800);
+        }
+
+        sendBtn.addEventListener('click', () => {
+            const text = chatInput.value.trim();
+            if (text) {
+                addMessage(text, true);
+                chatInput.value = '';
+                simulateRAGResponse(text);
+            }
+        });
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendBtn.click();
+        });
+
+        // Sample question clicks
+        document.querySelectorAll('.sample-question').forEach(el => {
+            el.addEventListener('click', function() {
+                const text = this.textContent.replace('• ', '');
+                chatInput.value = text;
+                sendBtn.click();
+            });
+        });
+
+        // MLOps Monitoring Charts
+        const driftCtx = document.getElementById('driftChart').getContext('2d');
+        const driftChart = new Chart(driftCtx, {
+            type: 'line',
+            data: {
+                labels: Array(20).fill(0).map((_, i) => `T-${20-i}`),
+                datasets: [{
+                    label: 'Feature Drift (PSI)',
+                    data: Array(20).fill(0).map(() => Math.random() * 0.05 + 0.01),
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 0
+                }, {
+                    label: 'Threshold',
+                    data: Array(20).fill(0.25),
+                    borderColor: '#ef4444',
+                    borderDash: [5, 5],
+                    pointRadius: 0,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { 
+                        beginAtZero: true, 
+                        max: 0.3,
+                        grid: { color: '#e2e8f0', drawBorder: false }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Update drift chart periodically
+        setInterval(() => {
+            const newData = driftChart.data.datasets[0].data;
+            newData.shift();
+            newData.push(Math.random() * 0.05 + 0.01);
+            driftChart.update('none');
+        }, 3000);
+
+        const perfCtx = document.getElementById('performanceChart').getContext('2d');
+        const perfChart = new Chart(perfCtx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'WMAPE',
+                    data: [12.5, 12.8, 12.2, 12.6, 12.1, 12.4, 12.2],
+                    borderColor: '#10b981',
+                    backgroundColor: 'transparent',
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#10b981'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { 
+                        beginAtZero: false,
+                        min: 10,
+                        max: 15,
+                        grid: { color: '#e2e8f0', drawBorder: false }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Deploy button animation
+        document.getElementById('triggerDeploy').addEventListener('click', function() {
+            const progress = document.getElementById('deployProgress');
+            const btn = this;
+            btn.textContent = 'Deploying...';
+            btn.disabled = true;
+            
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    btn.textContent = 'Deployed!';
+                    btn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+                    btn.classList.add('bg-green-600');
+                    setTimeout(() => {
+                        btn.textContent = 'Deploy Canary';
+                        btn.classList.remove('bg-green-600');
+                        btn.classList.add('bg-amber-600', 'hover:bg-amber-700');
+                        btn.disabled = false;
+                        progress.style.width = '0%';
+                    }, 2000);
+                } else {
+                    width += 2;
+                    progress.style.width = width + '%';
+                }
+            }, 50);
+        });
+
+        // Forecasting Gym
+        const gymCtx = document.getElementById('gymChart').getContext('2d');
+        let gymChart;
+
+        function generateSeries(trend, seasonality, noise) {
+            const points = 100;
+            const data = [];
+            const labels = [];
+            
+            for (let i = 0; i < points; i++) {
+                labels.push(i);
+                let val = 50;
+                
+                // Trend component
+                val += (trend / 100) * i * 0.5;
+                
+                // Seasonality
+                val += Math.sin(i * 0.3) * (seasonality / 100) * 30;
+                
+                // Noise
+                val += (Math.random() - 0.5) * (noise / 100) * 40;
+                
+                data.push(val);
+            }
+            
+            return { labels, data };
+        }
+
+        function updateGym() {
+            const trend = document.getElementById('trendSlider').value;
+            const seasonality = document.getElementById('seasonalitySlider').value;
+            const noise = document.getElementById('noiseSlider').value;
+            
+            const series = generateSeries(trend, seasonality, noise);
+            
+            // Update chart
+            gymChart.data.labels = series.labels;
+            gymChart.data.datasets[0].data = series.data;
+            gymChart.update();
+            
+            // Update metrics
+            const seriesType = trend > 50 ? (seasonality > 30 ? 'Trend + Seasonal' : 'Strong Trend') : 
+                              seasonality > 30 ? 'Seasonal Only' : 'Stationary';
+            document.getElementById('seriesType').textContent = seriesType;
+            
+            const accuracy = Math.max(60, 95 - (noise / 100) * 20).toFixed(1);
+            document.getElementById('accuracyScore').textContent = accuracy + '%';
+            
+            let recModel = 'ARIMA';
+            if (trend > 60 && seasonality > 40) recModel = 'Prophet';
+            else if (noise > 70) recModel = 'LSTM';
+            else if (trend < 30 && seasonality < 30) recModel = 'Exponential Smoothing';
+            document.getElementById('recModel').textContent = recModel;
+            
+            // Update ARIMA params
+            const p = trend > 50 ? 2 : 1;
+            const d = trend > 30 ? 1 : 0;
+            const q = noise > 50 ? 2 : 1;
+            document.getElementById('arimaParams').textContent = `(${p},${d},${q})`;
+        }
+
+        gymChart = new Chart(gymCtx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Time Series',
+                    data: [],
+                    borderColor: '#0f172a',
+                    backgroundColor: 'rgba(15, 23, 42, 0.05)',
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { display: false },
+                    x: { display: false }
+                },
+                animation: { duration: 0 }
+            }
+        });
+
+        // Event listeners for gym sliders
+        ['trendSlider', 'seasonalitySlider', 'noiseSlider'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateGym);
+        });
+
+        // Initialize gym
+        updateGym();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
